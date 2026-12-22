@@ -2,6 +2,7 @@
 #include <climits>
 #include <numeric>
 #include <functional>
+#include <string>
 
 int main() {
     std::string str = "hello my name is evan barreau and this is the sum of the ascii value of this entire sentence. End.";

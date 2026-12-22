@@ -1,40 +1,34 @@
-#include <iostream>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <climits>
+#include "ng.hpp"
+
 #include <functional>
-#include <numeric>
+#include <iostream>
 
 // number guessing game, except one file is the logic and main is the game
 // This file contains the logic for the number guessing game
-// The game generates a random number between 1 and 100, and the player has to guess it
+// The target is a number between 1 and 100 made by hashing whatever string the
+// player types in, and the player has to guess it
 // easy enough!
 
-void checkGuess(int num, int target) {
+bool checkGuess(int num, int target) {
     if (num < 1 || num > 100) {
-        std::cout << "between 1 and 100 DOOFUS";
+        std::cout << "between 1 and 100 DOOFUS" << std::endl;
+        return false;
     }
     if (num == target) {
-        std::cout << "YOU GOT IT!";
-    } else if (num < target) {
-        std::cout << "too freaking low.";
-    } else if (num > target) {
-        std::cout << "too freaking high.";
+        std::cout << "YOU GOT IT!" << std::endl;
+        return true;
     }
+    if (num < target) {
+        std::cout << "too freaking low." << std::endl;
+    } else {
+        std::cout << "too freaking high." << std::endl;
+    }
+    return false;
 }
 
-void hash(std::string string) {
-    std::string temp;
-    temp = string;
-
-}
-
-void numberGenerator(std::string& str) {
-    int str_length = str.length();
+int numberGenerator(const std::string& str) {
     std::hash<std::string> hasher;
-    long long length = std::accumulate(str.begin(), str.end(), 0LL);
-
-    size_t new_num = hasher(str);
+    std::size_t hashed = hasher(str);
+    // squash the (huge) hash into 1..100
+    return static_cast<int>(hashed % 100) + 1;
 }
-
